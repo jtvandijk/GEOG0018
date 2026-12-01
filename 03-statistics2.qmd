@@ -318,15 +318,7 @@ summary(lm_voteshare)
 The coefficient for each region represents the average difference in the predicted Conservative vote share compared to the *reference* region, which is London in this case.
 :::
 
-The `summary()` output gives a separate $t$-test for each region compared to London, but none of these tests tells us whether region matters overall. We can answer that question with an $F$-test, which compares the model with and without the `region_name` variable. This is the same logic as the ANOVA from last week:
-
-::: {.callout-note}
-**ANOVA is a regression too**
-
-An ANOVA is a linear regression with only a categorical predictor. The coefficients are then the differences between each group mean and the mean of the reference group, and the *F-statistic* at the bottom of the `summary()` output is the *F-statistic* of the ANOVA. Our model also contains continuous predictors, but the idea is the same.
-:::
-
-We use the `drop1()` function for this, which removes one variable at a time from the model and tests how much the fit changes. You may come across `anova(model)` used for the same purpose, but that function adds the variables in the order in which they appear in the formula, so only the row of the last variable gives the same result. Focus on the `F value` and `Pr(>F)` columns.
+The `summary()` output gives nine separate comparisons with London, but it does not tell us whether region matters as a whole. To test that, we use the `drop1()` function. It removes each variable from the model in turn and tests whether the model gets worse without it. Focus on the `Pr(>F)` column: a small $p$-value means that the variable helps to explain the Conservative vote share.
 
 ```{r}
 #| label: 03-regression-anova
@@ -340,7 +332,7 @@ drop1(lm_voteshare, test = 'F')
 ```
 
 ::: {.callout-important}
-The row for `region_name` has an *F-statistic* of 19.2 with a $p$-value `< 0.001`. We can conclude that region helps to explain the Conservative vote share, even after accounting for age, employment and ethnicity. This does not mean that every region differs from London: in the `summary()` output, for example, the South West does not.
+The row for `region_name` has a $p$-value `< 0.001`. We can conclude that region helps to explain the Conservative vote share, even after accounting for age, employment and ethnicity. This does not mean that every region differs from London: in the `summary()` output, for example, the South West does not.
 :::
 
 #### Diagnostics

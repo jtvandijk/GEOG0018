@@ -1140,19 +1140,7 @@ F-statistic:  68.1 on 12 and 562 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </div>
-<p>The <code>summary()</code> output gives a separate <span class="math inline">\(t\)</span>-test for each region compared to London, but none of these tests tells us whether region matters overall. We can answer that question with an <span class="math inline">\(F\)</span>-test, which compares the model with and without the <code>region_name</code> variable. This is the same logic as the ANOVA from last week:</p>
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-body-container">
-<p><strong>ANOVA is a regression too</strong></p>
-<p>An ANOVA is a linear regression with only a categorical predictor. The coefficients are then the differences between each group mean and the mean of the reference group, and the <em>F-statistic</em> at the bottom of the <code>summary()</code> output is the <em>F-statistic</em> of the ANOVA. Our model also contains continuous predictors, but the idea is the same.</p>
-</div>
-</div>
-</div>
-<p>We use the <code>drop1()</code> function for this, which removes one variable at a time from the model and tests how much the fit changes. You may come across <code>anova(model)</code> used for the same purpose, but that function adds the variables in the order in which they appear in the formula, so only the row of the last variable gives the same result. Focus on the <code>F value</code> and <code>Pr(&gt;F)</code> columns.</p>
+<p>The <code>summary()</code> output gives nine separate comparisons with London, but it does not tell us whether region matters as a whole. To test that, we use the <code>drop1()</code> function. It removes each variable from the model in turn and tests whether the model gets worse without it. Focus on the <code>Pr(&gt;F)</code> column: a small <span class="math inline">\(p\)</span>-value means that the variable helps to explain the Conservative vote share.</p>
 <div class="cell styled-output">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -1183,7 +1171,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>The row for <code>region_name</code> has an <em>F-statistic</em> of 19.2 with a <span class="math inline">\(p\)</span>-value <code>&lt; 0.001</code>. We can conclude that region helps to explain the Conservative vote share, even after accounting for age, employment and ethnicity. This does not mean that every region differs from London: in the <code>summary()</code> output, for example, the South West does not.</p>
+<p>The row for <code>region_name</code> has a <span class="math inline">\(p\)</span>-value <code>&lt; 0.001</code>. We can conclude that region helps to explain the Conservative vote share, even after accounting for age, employment and ethnicity. This does not mean that every region differs from London: in the <code>summary()</code> output, for example, the South West does not.</p>
 </div>
 </div>
 </div>
