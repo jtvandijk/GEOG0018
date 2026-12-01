@@ -336,7 +336,7 @@ The row for `region_name` has a $p$-value `< 0.001`. We can conclude that region
 :::
 
 ::: {.callout-tip}
-Test a categorical variable as a whole first. Only if that test is significant, look at which regions differ from London. With nine comparisons, one or two can come out significant by chance alone, so a significant region in the `summary()` output means little if region is not significant overall. Keep the dummy variables in the model either way, because removing them would change the other coefficients.
+When you read the results, use the `drop1()` output first to see whether a categorical variable matters as a whole. Only if it does, use the `summary()` output to see which regions differ from London. With nine comparisons, one or two can come out significant by chance alone, so a significant region in the `summary()` output means little if region is not significant overall. Keep the dummy variables in the model either way, because removing them would change the other coefficients.
 :::
 
 #### Diagnostics

@@ -1181,7 +1181,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>Test a categorical variable as a whole first. Only if that test is significant, look at which regions differ from London. With nine comparisons, one or two can come out significant by chance alone, so a significant region in the <code>summary()</code> output means little if region is not significant overall. Keep the dummy variables in the model either way, because removing them would change the other coefficients.</p>
+<p>When you read the results, use the <code>drop1()</code> output first to see whether a categorical variable matters as a whole. Only if it does, use the <code>summary()</code> output to see which regions differ from London. With nine comparisons, one or two can come out significant by chance alone, so a significant region in the <code>summary()</code> output means little if region is not significant overall. Keep the dummy variables in the model either way, because removing them would change the other coefficients.</p>
 </div>
 </div>
 </div>
