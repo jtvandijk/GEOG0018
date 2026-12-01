@@ -1045,7 +1045,7 @@ F-statistic: 166.8 on 3 and 571 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>Run the model again without <code>eth_white</code>, so with only <code>aged_50_years_and_over</code> and <code>eco_active_employed</code>. Do you expect <span class="math inline">\(R^2\)</span> to go up or down? Do you expect the coefficient for <code>aged_50_years_and_over</code> to stay at 1.2 or to move back towards 0.74? Run it and compare.</p>
 </div>
 </div>
-<p>This is a good start, but as geographers, we should also consider whether regional patterns influence voter share. We can use a boxplot to split out the vote shares by region to see whether there is any evidence of regional differentiation:</p>
+<p>This is a good start, but as geographers, we should also consider whether regional patterns influence voter share. We can use a boxplot to split out the vote shares by region to see whether there is any evidence of regional differentiation. For the plot only, we order the regions by their median vote share:</p>
 <div class="cell styled-output">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -1057,9 +1057,12 @@ F-statistic: 166.8 on 3 and 571 DF,  p-value: &lt; 2.2e-16</code></pre>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"North East"</span>, <span class="st">"North West"</span>, <span class="st">"East Midlands"</span>, <span class="st">"West Midlands"</span>, <span class="st">"East of England"</span>,</span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Yorkshire and The Humber"</span>, <span class="st">"Wales"</span>)))</span>
 <span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># boxplot</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(elec_vars<span class="sc">$</span>conservative_vote_share <span class="sc">~</span> elec_vars<span class="sc">$</span>region_name, <span class="at">xlab =</span> <span class="st">"Region"</span>,</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ylab =</span> <span class="st">"Conservative vote share"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># increase bottom margin to fit the labels</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co"># boxplot, regions ordered by median</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(elec_vars<span class="sc">$</span>conservative_vote_share <span class="sc">~</span> <span class="fu">reorder</span>(elec_vars<span class="sc">$</span>region_name, elec_vars<span class="sc">$</span>conservative_vote_share,</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    median), <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"Conservative vote share"</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex.axis =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell-output-display">
 <div id="fig-03-plot-data-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored">

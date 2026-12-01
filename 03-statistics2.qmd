@@ -276,7 +276,7 @@ This is why the coefficient for `aged_50_years_and_over` has changed from 0.74 t
 Run the model again without `eth_white`, so with only `aged_50_years_and_over` and `eco_active_employed`. Do you expect $R^2$ to go up or down? Do you expect the coefficient for `aged_50_years_and_over` to stay at 1.2 or to move back towards 0.74? Run it and compare.
 :::
 
-This is a good start, but as geographers, we should also consider whether regional patterns influence voter share. We can use a boxplot to split out the vote shares by region to see whether there is any evidence of regional differentiation:
+This is a good start, but as geographers, we should also consider whether regional patterns influence voter share. We can use a boxplot to split out the vote shares by region to see whether there is any evidence of regional differentiation. For the plot only, we order the regions by their median vote share:
 
 ```{r}
 #| label: fig-03-plot-data-boxplot
@@ -290,8 +290,11 @@ This is a good start, but as geographers, we should also consider whether region
 elec_vars <- elec_vars |>
   mutate(region_name = factor(region_name, levels = c('London','South East', 'South West', 'North East', 'North West', 'East Midlands', 'West Midlands', 'East of England', 'Yorkshire and The Humber', 'Wales')))
 
-# boxplot
-boxplot(elec_vars$conservative_vote_share ~ elec_vars$region_name, xlab = 'Region', ylab = 'Conservative vote share')
+# increase bottom margin to fit the labels
+par(mar = c(9, 4, 1, 1))
+
+# boxplot, regions ordered by median
+boxplot(elec_vars$conservative_vote_share ~ reorder(elec_vars$region_name, elec_vars$conservative_vote_share, median), xlab = '', ylab = 'Conservative vote share', las = 2, cex.axis = 0.8)
 ```
 
 The boxplots suggest some regional variation and so we will add the `region_name` variable to our regression model. To do this, we need to transform the categorical variable into [dummy variables](https://en.wikipedia.org/wiki/Dummy_variable_(statistics)): variables that are coded 1 for the constituencies in a region and 0 for all other constituencies. With 10 regions, R creates nine dummy variables, because one region has to be left out as the *reference category*. In the code above we put London first in the order of the regions, so London is the reference category.
