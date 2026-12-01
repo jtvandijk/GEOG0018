@@ -1058,11 +1058,17 @@ F-statistic: 166.8 on 3 and 571 DF,  p-value: &lt; 2.2e-16</code></pre>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Yorkshire and The Humber"</span>, <span class="st">"Wales"</span>)))</span>
 <span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># increase bottom margin to fit the labels</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
 <span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co"># boxplot, regions ordered by median</span></span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(elec_vars<span class="sc">$</span>conservative_vote_share <span class="sc">~</span> <span class="fu">reorder</span>(elec_vars<span class="sc">$</span>region_name, elec_vars<span class="sc">$</span>conservative_vote_share,</span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    median), <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"Conservative vote share"</span>, <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex.axis =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co"># boxplot, regions ordered by median, without x-axis labels</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> <span class="fu">boxplot</span>(elec_vars<span class="sc">$</span>conservative_vote_share <span class="sc">~</span> <span class="fu">reorder</span>(elec_vars<span class="sc">$</span>region_name,</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    elec_vars<span class="sc">$</span>conservative_vote_share, median), <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"Conservative vote share"</span>,</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">las =</span> <span class="dv">1</span>)</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a><span class="co"># add tick marks and region labels at a 45 degree angle</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">labels =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">y =</span> <span class="fu">par</span>(<span class="st">"usr"</span>)[<span class="dv">3</span>] <span class="sc">-</span> <span class="fl">0.035</span>, <span class="at">labels =</span> bp<span class="sc">$</span>names, <span class="at">srt =</span> <span class="dv">45</span>, <span class="at">adj =</span> <span class="dv">1</span>, <span class="at">xpd =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">cex =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell-output-display">
 <div id="fig-03-plot-data-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1244,7 +1250,7 @@ Figure&nbsp;5: Check for linearity and homogeneity of variance.
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>In the linearity panel the reference line should be flat and horizontal. Here it is close to flat across the bulk of the data, and the bends at either end rest on very few constituencies (note the wide grey bands), so this is at most a mild deviation from linearity rather than a clear violation. In the homogeneity of variance panel the reference line is also roughly flat, so there is no clear sign of heteroscedasticity.</p>
+<p>In both panels the reference line should be flat and horizontal. Here it is not. In the linearity panel the line is wavy and bends sharply at both ends, where there are few constituencies (note the wide grey bands). Some fitted values are even below zero, which is impossible for a vote share. So the model describes the middle of the data better than the extremes, and there is some evidence of non-linearity. In the homogeneity of variance panel the line also wobbles, but there is no clear funnel shape, so there is no strong sign of heteroscedasticity. In practice, no model fits perfectly: the point is to notice where it works less well and to be careful when interpreting results at the extremes.</p>
 </div>
 </div>
 </div>

@@ -291,10 +291,14 @@ elec_vars <- elec_vars |>
   mutate(region_name = factor(region_name, levels = c('London','South East', 'South West', 'North East', 'North West', 'East Midlands', 'West Midlands', 'East of England', 'Yorkshire and The Humber', 'Wales')))
 
 # increase bottom margin to fit the labels
-par(mar = c(9, 4, 1, 1))
+par(mar = c(8, 4, 1, 1))
 
-# boxplot, regions ordered by median
-boxplot(elec_vars$conservative_vote_share ~ reorder(elec_vars$region_name, elec_vars$conservative_vote_share, median), xlab = '', ylab = 'Conservative vote share', las = 2, cex.axis = 0.8)
+# boxplot, regions ordered by median, without x-axis labels
+bp <- boxplot(elec_vars$conservative_vote_share ~ reorder(elec_vars$region_name, elec_vars$conservative_vote_share, median), xlab = '', ylab = 'Conservative vote share', xaxt = 'n', las = 1)
+
+# add tick marks and region labels at a 45 degree angle
+axis(1, at = 1:10, labels = FALSE)
+text(x = 1:10, y = par('usr')[3] - 0.035, labels = bp$names, srt = 45, adj = 1, xpd = TRUE, cex = 0.8)
 ```
 
 The boxplots suggest some regional variation and so we will add the `region_name` variable to our regression model. To do this, we need to transform the categorical variable into [dummy variables](https://en.wikipedia.org/wiki/Dummy_variable_(statistics)): variables that are coded 1 for the constituencies in a region and 0 for all other constituencies. With 10 regions, R creates nine dummy variables, because one region has to be left out as the *reference category*. In the code above we put London first in the order of the regions, so London is the reference category.
@@ -378,7 +382,7 @@ performance::check_model(lm_voteshare, check = c('linearity', 'homogeneity'))
 ```
 
 ::: {.callout-note}
-In the linearity panel the reference line should be flat and horizontal. Here it is close to flat across the bulk of the data, and the bends at either end rest on very few constituencies (note the wide grey bands), so this is at most a mild deviation from linearity rather than a clear violation. In the homogeneity of variance panel the reference line is also roughly flat, so there is no clear sign of heteroscedasticity.
+In both panels the reference line should be flat and horizontal. Here it is not. In the linearity panel the line is wavy and bends sharply at both ends, where there are few constituencies (note the wide grey bands). Some fitted values are even below zero, which is impossible for a vote share. So the model describes the middle of the data better than the extremes, and there is some evidence of non-linearity. In the homogeneity of variance panel the line also wobbles, but there is no clear funnel shape, so there is no strong sign of heteroscedasticity. In practice, no model fits perfectly: the point is to notice where it works less well and to be careful when interpreting results at the extremes.
 :::
 
 Multicollinearity is another potential issue. Multicollinearity arises when independent variables are highly correlated with each other. This situation can complicate regression analysis, as it makes it challenging to isolate the individual effects of each correlated variable on the dependent variable. Finally, a few influential observations can skew the results and affect the overall model fit.
