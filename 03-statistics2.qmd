@@ -307,6 +307,20 @@ The boxplots suggest some regional variation and so we will add the `region_name
 R will detect that you have a categorical variable if it is stored as a character or factor and will do the dummy generation for you. The coefficients for the included dummy variables indicate how much the predicted value of the dependent variable differs for constituencies in that region compared to the *reference* region, with the other variables in the model held constant.
 :::
 
+::: {.callout-note}
+**How the dummies work in a prediction**
+
+The model uses one formula for every constituency. Each region dummy is a switch: 1 for constituencies in that region and 0 for all others. Only the switch for the constituency's own region is on. London has no switch of its own, because all switches off means London.
+
+Take a constituency where 40% of residents are aged 50 or over, 47% are economically active and employed, and 90% are white:
+
+- **London** (all dummies 0): −0.387 + 1.096 × 0.40 + 0.747 × 0.47 − 0.184 × 0.90 = **0.237**
+- **South East** (South East dummy 1, Wales dummy 0): the same, plus 0.056 × 1 and −0.053 × 0 = **0.293**
+- **Wales** (Wales dummy 1, South East dummy 0): the same, plus 0.056 × 0 and −0.053 × 1 = **0.184**
+
+The other coefficients are the same for every region. The dummies only move the prediction up or down from London. The intercept (−0.387) is the prediction for a London constituency where every other variable is zero. No real constituency looks like that, so the intercept has no meaning on its own: it is only the starting point of the calculation. The numbers are rounded to three decimals, so your own calculation may differ in the last digit.
+:::
+
 ```{r}
 #| label: 03-regression-multi2
 #| classes: styled-output
